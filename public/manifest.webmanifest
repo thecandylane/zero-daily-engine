@@ -1,0 +1,12 @@
+{
+  "name": "Zero Daily",
+  "short_name": "Zero Daily",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#00001a",
+  "theme_color": "#00001a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

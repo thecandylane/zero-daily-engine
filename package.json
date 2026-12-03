@@ -1,0 +1,15 @@
+{
+  "name": "zero-daily",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ZD_FIXTURE=1 wrangler dev",
+    "test": "node --test test/",
+    "typecheck": "ZD_FIXTURE=1 wrangler types && tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}

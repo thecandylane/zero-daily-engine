@@ -1,0 +1,7 @@
+node_modules
+.wrangler
+.dev.vars*
+src/days.gen.ts
+src/sus.gen.ts
+src/trials.gen.ts
+src/packs.gen.ts

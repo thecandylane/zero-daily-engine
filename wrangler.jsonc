@@ -1,0 +1,47 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "zero-lookit",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-27",
+	"upload_source_maps": true,
+	// Bundles data/days/*.json into src/days.gen.ts before dev and deploy (fails if there are none).
+	"build": { "command": "node scripts/gen-days.mjs", "watch_dir": "data" },
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": ["/api/*", "/s/*", "/og/*"]
+	},
+	// The config file is the source of truth for vars: wrangler deploy deletes dashboard-only vars unless keep_vars is true.
+	// PAYWALL "1": everything outside today needs the $5 unlock; "0": everything open (testing).
+	// Add these here when they exist (all public): PAY_UNLOCK (the Stripe Payment Link URL), PAY_UNLOCK_ID (its plink_ id, so
+	// the webhook ignores other products), CONTACT_EMAIL. Secrets never go here: wrangler secret put STRIPE_WEBHOOK_SECRET / ADMIN_TOKEN.
+	// Turnstile: add TURNSTILE_SITE_KEY (public) here once the widget exists; the secret is `wrangler secret put TURNSTILE_SECRET`. Either missing = gate off (README).
+	"vars": {
+		"PAYWALL": "1",
+		"PAY_UNLOCK": "https://buy.stripe.com/fZueVc8m29h8au617seUU00",
+		"PAY_UNLOCK_ID": "plink_1UgwVZCi9n4NhuxyNRts2760",
+		"PAY_GIFT": "https://buy.stripe.com/4gMfZgfOu3WO7hU3fAeUU02",
+		"PAY_GIFT_ID": "plink_1UhJVtCi9n4NhuxyTSOE9lI5",
+		"PAY_TIP": "https://donate.stripe.com/9B628q45Malcbya03oeUU01",
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAGYIJiybVSSJoAzg"
+	},
+	"durable_objects": {
+		"bindings": [
+			{ "name": "DAY_COUNTER", "class_name": "DayCounter" },
+			{ "name": "LEDGER", "class_name": "Ledger" },
+			{ "name": "ROOM", "class_name": "Room" },
+			{ "name": "INBOX", "class_name": "Inbox" },
+			{ "name": "BOARD", "class_name": "Board" }
+		]
+	},
+	// Never edit a tag that has been applied; v2 adds the Ledger (paid devices, restore codes, feedback); v3 adds the Room (LAN party);
+	// v4 adds the Inbox (miss log and 0-day claims); v5 adds the Board (leaderboards).
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["DayCounter"] },
+		{ "tag": "v2", "new_sqlite_classes": ["Ledger"] },
+		{ "tag": "v3", "new_sqlite_classes": ["Room"] },
+		{ "tag": "v4", "new_sqlite_classes": ["Inbox"] },
+		{ "tag": "v5", "new_sqlite_classes": ["Board"] }
+	],
+	"routes": [{ "pattern": "zero.lookit.space", "custom_domain": true }]
+}

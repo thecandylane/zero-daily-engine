@@ -1,0 +1,17 @@
+{
+  "day": "2000-01-01",
+  "number": 0,
+  "prompts": [
+    { "id": "p1", "text": "Name a computer worm", "answers": [
+      { "name": "Morris worm", "aliases": ["morris", "great worm"], "tier": 0, "blurb": "Fixture: 1988 worm.", "source": "https://example.com/morris" },
+      { "name": "WannaCry", "aliases": ["wanna cry"], "tier": 1, "blurb": "Fixture: 2017 ransomworm.", "source": "https://example.com/wannacry" },
+      { "name": "Stuxnet", "aliases": [], "tier": 3, "blurb": "Fixture: centrifuge worm.", "source": "https://example.com/stuxnet" },
+      { "name": "Blaster", "aliases": ["msblast", "lovsan"], "tier": 5, "blurb": "Fixture gem.", "source": "https://example.com/blaster" }
+    ] },
+    { "id": "p2", "text": "Name a ransomware family", "answers": [
+      { "name": "LockBit", "aliases": ["lock bit"], "tier": 0, "blurb": "Fixture.", "source": "https://example.com/lockbit" },
+      { "name": "Ryuk", "aliases": [], "tier": 2, "blurb": "Fixture.", "source": "https://example.com/ryuk" },
+      { "name": "AIDS Trojan", "aliases": ["pc cyborg"], "tier": 5, "blurb": "Fixture gem.", "source": "https://example.com/aids" }
+    ] }
+  ]
+}

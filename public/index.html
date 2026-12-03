@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Daily: Bugillion, one in a bugillion</title>
+<meta name="description" content="Zero Daily, a retro cyber desktop. Bugillion is the daily rarity game: seven prompts, 25 seconds each. The rarer your answer, the deeper the ring. One in a bugillion.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#00001a">
+<meta name="impact-site-verification" value="39e3f1d6-db90-4fa9-9d65-36dfe37ca3fd">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero Daily">
+<meta property="og:title" content="BUGILLION: one in a bugillion">
+<meta property="og:description" content="7 prompts a day. Rare answers go deeper. How far down can you go?">
+<meta property="og:url" content="https://zero.lookit.space/">
+<meta property="og:image" content="https://zero.lookit.space/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pixel bug and the words BUGILLION, one in a bugillion.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BUGILLION: one in a bugillion">
+<meta name="twitter:description" content="7 prompts a day. Rare answers go deeper. How far down can you go?">
+<meta name="twitter:image" content="https://zero.lookit.space/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="desktop">
+  <h1 class="mark">Zero Daily</h1>
+  <nav class="icons" id="icons" aria-label="Desktop"></nav>
+  <div id="wins"></div>
+</main>
+<div class="smenu" id="smenu" hidden>
+  <button type="button" class="snd" id="snd" aria-pressed="false" title="sound and vibration">sound</button>
+  <button type="button" class="snd" id="wp" aria-pressed="false" title="moving background">background</button>
+  <button type="button" id="desk">show desktop</button>
+</div>
+<footer class="tbar">
+  <button type="button" class="start" aria-expanded="false" aria-controls="smenu">ZERO DAILY</button>
+  <span data-players>...</span>
+  <span data-next></span>
+</footer>
+
+<div class="panic" id="panic" hidden aria-hidden="true">
+  <div class="pcol"><div id="pbug"></div>
+<pre><span style="--i:0">*** KERNEL PANIC ***</span>
+<span style="--i:1">unhandled fault at ring -3</span>
+<span style="--i:2">0day found. almost nobody goes this deep.</span>
+<span style="--i:3">one in a bugillion.</span>
+<span style="--i:4">dumping core... <b class="cur">_</b></span></pre></div>
+</div>
+<noscript><p class="ns">Zero Daily needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6898c99aff934deba4f7bd3c6e0d372f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

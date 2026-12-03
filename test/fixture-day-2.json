@@ -1,0 +1,10 @@
+{
+  "day": "2000-01-02",
+  "number": 1,
+  "prompts": [
+    { "id": "p1", "text": "Name a botnet", "answers": [
+      { "name": "Mirai", "aliases": [], "tier": 0, "blurb": "Fixture.", "source": "https://example.com/mirai" },
+      { "name": "Storm botnet", "aliases": ["storm"], "tier": 5, "blurb": "Fixture gem.", "source": "https://example.com/storm" }
+    ] }
+  ]
+}
